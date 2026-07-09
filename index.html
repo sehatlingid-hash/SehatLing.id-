@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SehatLing.id — Edukasi Kesehatan Lingkungan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{
+    --paper:#F5F1E6;
+    --ink:#1C2A22;
+    --forest:#17422D;
+    --teal:#2F6E70;
+    --amber:#D98E3B;
+    --muted:#6B7A6E;
+    --line:#C9C0AC;
+    --card:#FFFDF7;
+    --danger:#B23A2E;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:12px;
+    font-weight:600;
+    color:var(--teal);
+  }
+  a{color:inherit;}
+  button{font-family:inherit;cursor:pointer;}
+  .app{max-width:980px;margin:0 auto;padding:32px 24px 80px;}
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:40px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--forest);}
+  .brand .leaf{
+    width:26px;height:26px;border-radius:0 60% 0 60%;
+    background:linear-gradient(135deg,var(--teal),var(--forest));
+    display:inline-block;
+  }
+  .nav-link{
+    font-size:13px;font-weight:600;color:var(--muted);
+    background:none;border:none;padding:8px 4px;
+  }
+  .nav-link:hover{color:var(--forest);}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;margin-bottom:56px;}
+  .hero h1{font-size:42px;line-height:1.08;margin:10px 0 18px;color:var(--forest);}
+  .hero p{font-size:16px;color:var(--muted);line-height:1.6;max-width:46ch;margin-bottom:28px;}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{
+    padding:13px 22px;border-radius:8px;border:none;font-weight:600;font-size:14px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--forest);color:var(--paper);}
+  .btn-primary:hover{box-shadow:0 6px 16px rgba(23,66,45,0.28);}
+  .btn-ghost{background:transparent;color:var(--forest);border:1.5px solid var(--forest);}
+  .btn-amber{background:var(--amber);color:#fff;}
+  .btn-danger{background:transparent;color:var(--danger);border:1.5px solid var(--danger);}
+  .btn-sm{padding:8px 14px;font-size:12px;border-radius:6px;}
+  .btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+
+  .hero-visual{
+    background:var(--forest);border-radius:18px;padding:28px;color:var(--paper);
+    position:relative;overflow:hidden;min-height:240px;
+  }
+  .hero-visual .tag{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#B8D6C4;}
+  .hero-visual .big{font-family:'Fraunces',serif;font-size:52px;margin:10px 0 0;}
+  .hero-visual .rings{position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,0.15);}
+  .hero-visual .rings::before,.hero-visual .rings::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,0.15);}
+  .hero-visual .rings::before{inset:-30px;}
+  .hero-visual .rings::after{inset:-60px;}
+  .stat-row{display:flex;gap:22px;margin-top:26px;position:relative;z-index:1;}
+  .stat-row div b{display:block;font-size:22px;font-family:'Fraunces',serif;}
+  .stat-row div span{font-size:11px;color:#B8D6C4;}
+
+  /* TICKET SECTION */
+  .ticket-section{margin:56px 0;}
+  .ticket-wrap{display:flex;justify-content:center;margin:24px 0;}
+  .ticket{
+    position:relative;width:100%;max-width:560px;background:var(--card);
+    border-radius:14px;box-shadow:0 18px 40px rgba(23,66,45,0.15);
+    display:grid;grid-template-columns:1fr 130px;overflow:hidden;
+  }
+  .ticket-main{padding:28px 26px;}
+  .ticket-stub{
+    background:var(--amber);color:#fff;padding:26px 16px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:8px;position:relative;
+  }
+  .ticket-stub .rot{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;letter-spacing:0.16em;text-transform:uppercase;font-weight:600;}
+  .notch{position:absolute;width:22px;height:22px;background:var(--paper);border-radius:50%;left:-11px;}
+  .notch.top{top:-11px;}
+  .notch.bottom{bottom:-11px;}
+  .ticket-main label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.08em;}
+  .code-input{
+    width:100%;padding:14px 16px;border-radius:8px;border:1.5px solid var(--line);
+    font-family:'Fraunces',serif;font-size:20px;letter-spacing:0.12em;text-align:center;
+    background:#fff;color:var(--forest);margin-bottom:14px;
+  }
+  .code-input:focus{outline:none;border-color:var(--teal);}
+  .ticket-msg{font-size:13px;margin-top:4px;min-height:18px;}
+  .ticket-msg.err{color:var(--danger);}
+  .ticket-msg.ok{color:var(--forest);}
+  .divider-or{text-align:center;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:0.1em;margin:18px 0;position:relative;}
+  .divider-or::before,.divider-or::after{content:"";position:absolute;top:50%;width:38%;height:1px;background:var(--line);}
+  .divider-or::before{left:0;}
+  .divider-or::after{right:0;}
+  .my-ticket-box{
+    border:1.5px dashed var(--teal);border-radius:10px;padding:16px;margin-bottom:16px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;background:#F2F7F3;
+  }
+  .my-ticket-box .code{font-family:'Fraunces',serif;font-size:18px;letter-spacing:0.1em;color:var(--forest);}
+
+  /* MATERIALS */
+  .section-head{margin-bottom:22px;}
+  .material-grid{display:grid;gap:14px;}
+  .material-card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:20px 22px;cursor:pointer;transition:border-color .15s ease;
+  }
+  .material-card:hover{border-color:var(--teal);}
+  .material-card .row{display:flex;justify-content:space-between;align-items:center;gap:16px;}
+  .material-card h3{margin:0 0 4px;font-size:18px;color:var(--forest);}
+  .material-card p.desc{margin:0;color:var(--muted);font-size:14px;}
+  .chev{font-size:20px;color:var(--teal);transition:transform .15s ease;}
+  .material-card.open .chev{transform:rotate(90deg);}
+  .material-body{
+    max-height:0;overflow:hidden;transition:max-height .25s ease;
+    font-size:14px;line-height:1.7;color:var(--ink);
+  }
+  .material-card.open .material-body{max-height:600px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  .tag-pill{display:inline-block;font-size:11px;font-weight:600;color:var(--teal);background:#E4EFEF;padding:3px 10px;border-radius:20px;margin-bottom:8px;}
+
+  /* FORMS / ADMIN */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;max-width:420px;margin:20px auto;}
+  .panel.wide{max-width:none;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;}
+  .field input, .field textarea{
+    width:100%;padding:11px 14px;border-radius:8px;border:1.5px solid var(--line);
+    font-size:15px;background:#fff;color:var(--ink);font-family:inherit;
+  }
+  .field textarea{resize:vertical;min-height:110px;}
+  .field input:focus, .field textarea:focus{outline:none;border-color:var(--teal);}
+  .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+  .ticket-list{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;}
+  .ticket-row{
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:13px;gap:8px;
+  }
+  .badge{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:600;white-space:nowrap;}
+  .badge.unused{background:#DCEEE1;color:var(--forest);}
+  .badge.used{background:#EFE6D8;color:var(--muted);}
+  .small-btn{border:none;background:none;color:var(--danger);font-size:12px;font-weight:600;}
+  .footer-note{font-size:12px;color:var(--muted);text-align:center;margin-top:50px;line-height:1.6;}
+
+  /* QUIZ */
+  .tab-row{display:flex;gap:8px;margin-bottom:24px;}
+  .tab-btn{background:var(--card);border:1.5px solid var(--line);color:var(--muted);font-weight:600;font-size:13px;padding:9px 18px;border-radius:8px;}
+  .tab-btn.active{background:var(--forest);color:var(--paper);border-color:var(--forest);}
+  .quiz-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+  .quiz-card h3{margin:0 0 6px;font-size:18px;color:var(--forest);}
+  .quiz-card .meta{font-size:12px;color:var(--muted);margin-bottom:10px;}
+  .quiz-question{border-top:1px solid var(--line);padding:14px 0;}
+  .quiz-question:first-of-type{border-top:none;}
+  .quiz-question .qtext{font-weight:600;margin-bottom:8px;}
+  .quiz-option{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px;}
+  .quiz-option input{width:auto;}
+  .quiz-score-box{background:var(--forest);color:var(--paper);border-radius:10px;padding:16px 20px;text-align:center;margin-bottom:16px;}
+  .quiz-score-box .big{font-family:'Fraunces',serif;font-size:32px;}
+  .quiz-resp-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line);font-size:13px;}
+  .quiz-resp-row:first-of-type{border-top:none;}
+  .qtype-pill{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;background:var(--teal);color:#fff;padding:2px 8px;border-radius:20px;margin-left:8px;}
+  .loading{text-align:center;color:var(--muted);padding:40px 0;}
+  .admin-material-row{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;
+  }
+  .admin-material-row h4{margin:0 0 4px;font-size:15px;color:var(--forest);}
+  .admin-material-row p{margin:0 0 10px;font-size:13px;color:var(--muted);}
+  .row-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .full-w{width:100%;}
+  @media (max-width:720px){
+    .hero{grid-template-columns:1fr;}
+    .admin-grid{grid-template-columns:1fr;}
+    .ticket{grid-template-columns:1fr;}
+    .ticket-stub{flex-direction:row;}
+    .ticket-stub .rot{writing-mode:horizontal-tb;transform:none;}
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="loading">Memuat SehatLing.id…</div>
+</div>
+
+<script>
+const ADMIN_USER = "SehatLing.id";
+const ADMIN_PASS = "EDUKES";
+
+// Situs dimulai tanpa materi bawaan — admin mengisi semuanya secara manual dari panel admin.
+const DEFAULT_MATERIALS = [];
+
+let state = {
+  view: "landing", // landing | materials | adminLogin | adminDashboard
+  tickets: [],
+  materials: [],
+  quizzes: [],
+  quizResponses: [],
+  unlockedCode: null,
+  myTicket: null,
+  adminLoggedIn: false,
+  loading: true,
+  editingMaterialId: null,
+  adminTab: "materi", // materi | quiz
+  expandedQuizId: null,
+  editingQuestionQuizId: null,
+  editingQuestionId: null,
+  participantTab: "materi", // materi | quiz
+  takingQuizId: null,
+  editingQuizResponse: false,
+};
+
+async function loadData(){
+  await reloadTickets();
+  await reloadMaterials();
+  await reloadQuizzes();
+  await reloadQuizResponses();
+  state.loading = false;
+  render();
+}
+
+/* ---------- PENYIMPANAN (localStorage) ----------
+   File ini dijalankan sebagai halaman HTML mandiri (dibuka langsung dari
+   file/browser), bukan sebagai artifact di Claude.ai — jadi kita pakai
+   localStorage bawaan browser, bukan window.storage. Semua data (tiket,
+   materi, nomor urut antrian) tersimpan di browser yang sama, sehingga
+   panel admin dan halaman peserta yang dibuka di browser/tab yang sama
+   akan selalu sinkron. */
+const LS_TICKETS = "sehatling_tickets";
+const LS_MATERIALS = "sehatling_materials";
+const LS_SEQ = "sehatling_ticket_seq";
+const LS_QUIZZES = "sehatling_quizzes";
+const LS_QUIZ_RESPONSES = "sehatling_quiz_responses";
+
+function lsGet(key, fallback){
+  try{
+    const raw = localStorage.getItem(key);
+    return raw !== null ? JSON.parse(raw) : fallback;
+  }catch(e){ return fallback; }
+}
+function lsSet(key, value){
+  try{ localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch(e){ return false; }
+}
+
+async function reloadTickets(){
+  state.tickets = lsGet(LS_TICKETS, []);
+}
+
+async function reloadMaterials(){
+  const existing = lsGet(LS_MATERIALS, null);
+  if(existing){
+    state.materials = existing;
+  } else {
+    state.materials = DEFAULT_MATERIALS.slice();
+    lsSet(LS_MATERIALS, state.materials);
+  }
+}
+
+async function reloadQuizzes(){
+  state.quizzes = lsGet(LS_QUIZZES, []);
+}
+async function reloadQuizResponses(){
+  state.quizResponses = lsGet(LS_QUIZ_RESPONSES, []);
+}
+async function saveQuizzes(){
+  lsSet(LS_QUIZZES, state.quizzes);
+}
+async function saveQuizResponses(){
+  lsSet(LS_QUIZ_RESPONSES, state.quizResponses);
+}
+
+async function saveTickets(){
+  lsSet(LS_TICKETS, state.tickets);
+}
+async function saveMaterials(){
+  lsSet(LS_MATERIALS, state.materials);
+}
+
+// Nomor antrian dibuat berurutan (bukan acak), seperti kode antrian pada
+// umumnya: A-001, A-002, A-003, dst.
+async function nextQueueNumber(){
+  let seq = lsGet(LS_SEQ, 0);
+  seq = (parseInt(seq, 10) || 0) + 1;
+  lsSet(LS_SEQ, seq);
+  return "A-" + String(seq).padStart(3, "0");
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function setView(v){
+  state.view = v;
+  if(v === "materials" || v === "adminDashboard"){
+    await reloadMaterials(); await reloadTickets();
+    await reloadQuizzes(); await reloadQuizResponses();
+  }
+  render();
+}
+
+function render(){
+  const app = document.getElementById('app');
+  if(state.loading){ app.innerHTML = '<div class="loading">Memuat SehatLing.id…</div>'; return; }
+
+  let html = `
+    <div class="topbar">
+      <div>
+        <div class="brand"><span class="leaf"></span> SehatLing<span style="color:var(--accent-2, #2f8f5b);font-weight:400;">.id</span></div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px;padding-left:36px;">Dibuat Oleh Muhammad Agil Saputro</div>
+      </div>
+      <div>
+        ${state.view!=="landing" ? `<button class="nav-link" onclick="setView('landing')">Beranda</button>` : ``}
+        ${state.view!=="adminLogin" && state.view!=="adminDashboard" ? `<button class="nav-link" onclick="setView('adminLogin')">Admin</button>` : `<button class="nav-link" onclick="logoutAdmin()">Keluar Admin</button>`}
+      </div>
+    </div>
+  `;
+
+  if(state.view === "landing"){
+    html += `
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Edukasi Kesehatan Lingkungan</div>
+          <h1>Lingkungan sehat dimulai dari yang kita pahami.</h1>
+          <p class="tagline" style="font-style:italic;color:var(--accent-2,#2f8f5b);margin-bottom:10px;">"Belajar Lingkungan, Hidup Lebih Sehat"</p>
+          <p>SehatLing.id menyediakan materi edukasi seputar air bersih, sampah, polusi udara, dan vektor penyakit. Ambil nomor antrian Anda, lalu masukkan nomor tersebut untuk membuka daftar materi.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="document.getElementById('ticketSection').scrollIntoView({behavior:'smooth'})">Ambil / Masukkan Tiket</button>
+            <button class="btn btn-ghost" onclick="setView('adminLogin')">Masuk sebagai Admin</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="rings"></div>
+          <div class="tag">Materi tersedia</div>
+          <div class="big">${state.materials.length}</div>
+          <div class="stat-row">
+            <div><b>${state.tickets.filter(t=>!t.used).length}</b><span>Antrian aktif</span></div>
+            <div><b>${state.tickets.filter(t=>t.used).length}</b><span>Antrian terpakai</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket-section" id="ticketSection">
+        <div class="section-head" style="text-align:center;">
+          <div class="eyebrow">Akses Peserta</div>
+          <h2>Ambil tiket, lalu buka materi</h2>
+        </div>
+        <div class="ticket-wrap">
+          <div class="ticket">
+            <div class="ticket-main">
+              ${state.myTicket ? `
+                <label>Nomor Antrian Anda</label>
+                <div class="my-ticket-box">
+                  <span class="code">${esc(state.myTicket)}</span>
+                  <button class="btn btn-amber btn-sm" onclick="downloadTicketPDF('${state.myTicket}')">Unduh Tiket (PDF)</button>
+                </div>
+              ` : `
+                <button class="btn btn-amber full-w" onclick="ambilTiket()">Ambil Nomor Antrian Baru</button>
+              `}
+              <div class="divider-or">atau</div>
+              <label>Masukkan Nomor Antrian</label>
+              <input id="ticketInput" class="code-input" placeholder="A-001" maxlength="10" autocomplete="off">
+              <button class="btn btn-primary full-w" onclick="checkTicket()">Buka Materi</button>
+              <div id="ticketMsg" class="ticket-msg"></div>
+            </div>
+            <div class="ticket-stub">
+              <div class="notch top"></div>
+              <div class="rot">Tiket Edukasi</div>
+              <div class="notch bottom"></div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-note">Setiap nomor antrian hanya dapat digunakan satu kali untuk membuka daftar materi edukasi. Nomor dibagikan secara berurutan (A-001, A-002, A-003, dst) — sama seperti kode antrian pada umumnya.</div>
+      </div>
+    `;
+  }
+
+  else if(state.view === "materials"){
+    html += `
+      <div class="section-head">
+        <div class="eyebrow">Nomor Antrian: ${esc(state.unlockedCode||"")}</div>
+        <h2>${state.participantTab === "quiz" ? "Quiz" : "Pilih Materi Edukasi"}</h2>
+      </div>
+      <div class="tab-row">
+        <button class="tab-btn ${state.participantTab==='materi'?'active':''}" onclick="setParticipantTab('materi')">📘 Materi</button>
+        <button class="tab-btn ${state.participantTab==='quiz'?'active':''}" onclick="setParticipantTab('quiz')">📝 Quiz</button>
+      </div>
+    `;
+
+    if(state.participantTab === "materi"){
+      html += `
+        <div class="material-grid">
+          ${state.materials.length===0 ? '<div class="footer-note">Belum ada materi yang tersedia saat ini. Silakan cek kembali nanti.</div>' : state.materials.map(m => `
+            <div class="material-card" id="card-${m.id}" onclick="toggleCard('${m.id}')">
+              <div class="row">
+                <div>
+                  ${m.kategori ? `<span class="tag-pill">${esc(m.kategori)}</span>` : ``}
+                  <h3>${esc(m.title)}</h3>
+                  <p class="desc">${esc(m.desc)}</p>
+                </div>
+                <div class="chev">›</div>
+              </div>
+              <div class="material-body">${esc(m.body)}${m.file ? `<div style="margin-top:14px;"><button class="btn btn-primary btn-sm" onclick='event.stopPropagation();downloadMaterialFile(${JSON.stringify(m.id)})'>Unduh File Materi (${esc(m.file.name)})</button></div>` : ``}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else {
+      html += renderParticipantQuiz();
+    }
+  }
+
+  else if(state.view === "adminLogin"){
+    html += `
+      <div class="section-head" style="text-align:center;">
+        <div class="eyebrow">Panel Admin</div>
+        <h2>Masuk untuk mengelola tiket &amp; materi</h2>
+      </div>
+      <div class="panel">
+        <div class="field">
+          <label>Username</label>
+          <input id="adminUser" type="text" autocomplete="off">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="adminPass" type="password" autocomplete="off">
+        </div>
+        <button class="btn btn-primary full-w" onclick="tryAdminLogin()">Masuk</button>
+        <div id="adminMsg" class="ticket-msg"></div>
+      </div>
+    `;
+  }
+
+  else if(state.view === "adminDashboard"){
+    const editingMaterial = state.editingMaterialId ? state.materials.find(m=>m.id===state.editingMaterialId) : null;
+    html += `
+      <div class="section-head">
+        <div class="eyebrow">Panel Admin</div>
+        <h2>Kelola Tiket, Materi &amp; Quiz</h2>
+      </div>
+      <div class="tab-row">
+        <button class="tab-btn ${state.adminTab==='materi'?'active':''}" onclick="setAdminTab('materi')">🎟️ Tiket &amp; Materi</button>
+        <button class="tab-btn ${state.adminTab==='quiz'?'active':''}" onclick="setAdminTab('quiz')">📝 Quiz</button>
+      </div>
+    `;
+
+    if(state.adminTab === "materi"){
+    html += `
+      <div class="admin-grid">
+        <div>
+          <h3 style="margin-top:0;">Nomor Antrian</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-amber" onclick="createTicket()">+ Buat Nomor Antrian Baru</button>
+            <button class="btn btn-danger btn-sm" onclick="resetTicketSequence()">↺ Reset ke A-001</button>
+          </div>
+          <div style="height:16px"></div>
+          <div class="ticket-list">
+            ${state.tickets.length===0 ? '<div class="footer-note">Belum ada tiket dibuat.</div>' : state.tickets.slice().reverse().map(t => `
+              <div class="ticket-row">
+                <span style="font-family:'Fraunces',serif;letter-spacing:0.06em;">${esc(t.code)}</span>
+                <span class="badge ${t.used?'used':'unused'}">${t.used?'Terpakai':'Aktif'}</span>
+                <span style="font-size:11px;color:var(--muted);">${t.source==='mandiri' ? 'Mandiri (peserta)' : 'Dibuat admin'}</span>
+                <button class="small-btn" onclick="revokeTicket('${t.code}')">Hapus</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <div>
+          <div class="panel" style="margin:0;">
+            <h3 style="margin-top:0;">Ringkasan</h3>
+            <p style="color:var(--muted);font-size:14px;">Total tiket: ${state.tickets.length}<br>
+            Aktif: ${state.tickets.filter(t=>!t.used).length}<br>
+            Terpakai: ${state.tickets.filter(t=>t.used).length}<br>
+            Materi tersedia: ${state.materials.length}<br>
+            Quiz tersedia: ${state.quizzes.length}</p>
+            <p style="font-size:12px;color:var(--muted);">Bagikan nomor antrian aktif kepada audiens. Materi &amp; quiz baru yang ditambahkan otomatis tersinkron dan langsung terlihat oleh audiens.</p>
+            <p style="font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:10px;">Catatan: data disimpan di browser perangkat ini (localStorage). Jika peserta membuka file ini dari komputer/HP lain yang berbeda, mereka tidak akan melihat data yang sama — gunakan satu perangkat/browser yang sama untuk admin &amp; peserta, atau host filenya di satu server agar bisa diakses bersama.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:36px"></div>
+      <h3 id="materialFormSection">${editingMaterial ? 'Edit Materi' : 'Tambah Materi Baru (Manual)'}</h3>
+      <div class="panel wide">
+        <div class="admin-grid">
+          <div>
+            <div class="field">
+              <label>Judul Materi</label>
+              <input id="newTitle" type="text" placeholder="Contoh: Pengelolaan Limbah B3" value="${editingMaterial ? esc(editingMaterial.title) : ''}">
+            </div>
+            <div class="field">
+              <label>Kategori / Minat</label>
+              <input id="newKategori" type="text" placeholder="Contoh: Limbah, Air, Udara..." value="${editingMaterial ? esc(editingMaterial.kategori) : ''}">
+            </div>
+          </div>
+          <div>
+            <div class="field">
+              <label>Deskripsi Singkat</label>
+              <input id="newDesc" type="text" placeholder="Ringkasan satu kalimat" value="${editingMaterial ? esc(editingMaterial.desc) : ''}">
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Isi Materi</label>
+          <textarea id="newBody" placeholder="Tulis isi materi edukasi di sini...">${editingMaterial ? esc(editingMaterial.body) : ''}</textarea>
+        </div>
+        <div class="field">
+          <label>Upload File Materi (opsional — PDF, Word, PPT, gambar, dll — maks 1GB)</label>
+          <input id="newFile" type="file">
+          ${editingMaterial && editingMaterial.file ? `
+            <div style="margin-top:8px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px;">
+              <span>File saat ini: <strong>${esc(editingMaterial.file.name)}</strong></span>
+              <label style="display:flex;align-items:center;gap:5px;font-size:12px;font-weight:400;text-transform:none;letter-spacing:0;margin:0;">
+                <input type="checkbox" id="removeFile" style="width:auto;"> Hapus file ini
+              </label>
+            </div>
+          ` : ``}
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-primary" onclick="addOrUpdateMaterial()">${editingMaterial ? 'Simpan Perubahan' : 'Simpan & Sinkronkan ke Audiens'}</button>
+          ${editingMaterial ? `<button class="btn btn-ghost" onclick="cancelEditMaterial()">Batal Edit</button>` : ``}
+        </div>
+        <div id="materialMsg" class="ticket-msg"></div>
+      </div>
+
+      <div style="height:28px"></div>
+      <h3>Materi Tersedia</h3>
+      ${state.materials.length===0 ? '<div class="footer-note">Belum ada materi. Tambahkan materi baru lewat form di atas.</div>' : state.materials.map(m => `
+        <div class="admin-material-row">
+          <h4>${esc(m.title)} ${m.kategori ? `<span class="tag-pill">${esc(m.kategori)}</span>` : ``}</h4>
+          <p>${esc(m.desc)}</p>
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="startEditMaterial('${m.id}')">Edit</button>
+            <button class="btn btn-ghost btn-sm" onclick='downloadMaterialPDF(${JSON.stringify(m.id)})'>Lihat / Unduh PDF</button>
+            <button class="btn btn-ghost btn-sm" onclick='downloadMaterialPPTX(${JSON.stringify(m.id)})'>Lihat / Unduh PPT</button>
+            ${m.file ? `<button class="btn btn-ghost btn-sm" onclick='downloadMaterialFile(${JSON.stringify(m.id)})'>Unduh File Terlampir</button>` : ``}
+            <button class="small-btn" onclick="deleteMaterial('${m.id}')">Hapus</button>
+          </div>
+        </div>
+      `).join("")}
+    `;
+    } else {
+      html += renderAdminQuizTab();
+    }
+  }
+
+  app.innerHTML = html;
+}
+
+function toggleCard(id){
+  const el = document.getElementById('card-'+id);
+  el.classList.toggle('open');
+}
+
+/* ---------- QUIZ (PESERTA) ---------- */
+
+function setParticipantTab(tab){
+  state.participantTab = tab;
+  state.takingQuizId = null;
+  state.editingQuizResponse = false;
+  render();
+}
+
+function openQuiz(quizId){
+  state.takingQuizId = quizId;
+  state.editingQuizResponse = false;
+  render();
+  const el = document.getElementById('quizDetail');
+  if(el) el.scrollIntoView({behavior:"smooth"});
+}
+
+function closeQuiz(){
+  state.takingQuizId = null;
+  state.editingQuizResponse = false;
+  render();
+}
+
+function myQuizResponse(quizId){
+  return state.quizResponses.find(r => r.quizId===quizId && r.ticketCode===state.unlockedCode);
+}
+
+function renderParticipantQuiz(){
+  if(state.quizzes.length===0){
+    return '<div class="footer-note">Belum ada quiz yang tersedia saat ini. Silakan cek kembali nanti.</div>';
+  }
+
+  if(!state.takingQuizId){
+    return `
+      <div class="quiz-list">
+        ${state.quizzes.map(q => {
+          const resp = myQuizResponse(q.id);
+          return `
+          <div class="quiz-card" style="cursor:pointer;" onclick="openQuiz('${q.id}')">
+            <h3>${esc(q.title)}</h3>
+            <div class="meta">${q.questions.length} soal ${resp ? `· Sudah dikerjakan (skor ${resp.score}/${resp.maxScore})` : '· Belum dikerjakan'}</div>
+            ${q.desc ? `<p class="desc" style="margin:0;">${esc(q.desc)}</p>` : ``}
+          </div>
+        `;}).join("")}
+      </div>
+    `;
+  }
+
+  const quiz = state.quizzes.find(q=>q.id===state.takingQuizId);
+  if(!quiz){ return '<div class="footer-note">Quiz tidak ditemukan.</div>'; }
+  const resp = myQuizResponse(quiz.id);
+
+  let inner = `<div id="quizDetail">
+    <button class="btn btn-ghost btn-sm" onclick="closeQuiz()">‹ Kembali ke daftar quiz</button>
+    <div style="height:14px"></div>
+    <div class="quiz-card">
+      <h3>${esc(quiz.title)}</h3>
+      ${quiz.desc ? `<p class="desc">${esc(quiz.desc)}</p>` : ``}
+  `;
+
+  if(resp && !state.editingQuizResponse){
+    inner += `
+      <div class="quiz-score-box">
+        <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;">Skor Anda</div>
+        <div class="big">${resp.score} / ${resp.maxScore}</div>
+      </div>
+    `;
+    quiz.questions.forEach((qq, i) => {
+      const jawaban = resp.answers[qq.id];
+      const displayJawaban = qq.type==='pg' ? (qq.options[jawaban] ?? '(tidak dijawab)') : (jawaban || '(tidak dijawab)');
+      inner += `
+        <div class="quiz-question">
+          <div class="qtext">${i+1}. ${esc(qq.text)} <span class="qtype-pill">${qq.type==='pg'?'Pilihan Ganda':'Isian'}</span></div>
+          <div style="font-size:13px;color:var(--muted);">Jawaban Anda: <strong>${esc(String(displayJawaban))}</strong></div>
+        </div>
+      `;
+    });
+    inner += `
+      <div class="row-actions" style="margin-top:14px;">
+        <button class="btn btn-primary btn-sm" onclick="startEditQuizResponse()">Edit Jawaban</button>
+        <button class="small-btn" onclick="deleteMyQuizResponse('${quiz.id}')">Hapus Jawaban</button>
+      </div>
+    `;
+  } else {
+    quiz.questions.forEach((qq, i) => {
+      const prev = resp ? resp.answers[qq.id] : undefined;
+      inner += `<div class="quiz-question"><div class="qtext">${i+1}. ${esc(qq.text)}</div>`;
+      if(qq.type === 'pg'){
+        qq.options.forEach((opt, idx) => {
+          inner += `
+            <label class="quiz-option">
+              <input type="radio" name="quiz-q-${qq.id}" value="${idx}" ${String(prev)===String(idx) ? 'checked' : ''}>
+              ${esc(opt)}
+            </label>
+          `;
+        });
+      } else {
+        inner += `<input type="text" id="quiz-q-${qq.id}" placeholder="Ketik jawaban Anda" value="${prev ? esc(prev) : ''}">`;
+      }
+      inner += `</div>`;
+    });
+    if(quiz.questions.length===0){
+      inner += `<div class="footer-note">Quiz ini belum memiliki soal.</div>`;
+    } else {
+      inner += `
+        <div class="row-actions" style="margin-top:14px;">
+          <button class="btn btn-primary" onclick="submitQuizAnswers('${quiz.id}')">Kirim Jawaban</button>
+          ${resp ? `<button class="btn btn-ghost" onclick="state.editingQuizResponse=false;render();">Batal</button>` : ``}
+        </div>
+        <div id="quizMsg" class="ticket-msg"></div>
+      `;
+    }
+  }
+
+  inner += `</div></div>`;
+  return inner;
+}
+
+function startEditQuizResponse(){
+  state.editingQuizResponse = true;
+  render();
+}
+
+async function submitQuizAnswers(quizId){
+  const quiz = state.quizzes.find(q=>q.id===quizId);
+  if(!quiz) return;
+  const msg = document.getElementById('quizMsg');
+  const answers = {};
+  let score = 0, maxScore = 0;
+  for(const qq of quiz.questions){
+    maxScore += (qq.points || 10);
+    if(qq.type === 'pg'){
+      const checked = document.querySelector(`input[name="quiz-q-${qq.id}"]:checked`);
+      const val = checked ? parseInt(checked.value,10) : null;
+      answers[qq.id] = val;
+      if(val !== null && val === qq.correctIndex) score += (qq.points || 10);
+    } else {
+      const el = document.getElementById(`quiz-q-${qq.id}`);
+      const val = el ? el.value.trim() : "";
+      answers[qq.id] = val;
+      if(val && qq.correctAnswer && val.toLowerCase() === String(qq.correctAnswer).trim().toLowerCase()) score += (qq.points || 10);
+    }
+  }
+  await reloadQuizResponses();
+  const existingIdx = state.quizResponses.findIndex(r => r.quizId===quizId && r.ticketCode===state.unlockedCode);
+  const record = {
+    id: existingIdx>=0 ? state.quizResponses[existingIdx].id : "r"+Date.now(),
+    quizId, ticketCode: state.unlockedCode, answers, score, maxScore,
+    submittedAt: Date.now()
+  };
+  if(existingIdx>=0){ state.quizResponses[existingIdx] = record; } else { state.quizResponses.push(record); }
+  await saveQuizResponses();
+  state.editingQuizResponse = false;
+  if(msg){ msg.textContent = "Jawaban tersimpan. Skor: " + score + "/" + maxScore; msg.className = "ticket-msg ok"; }
+  render();
+}
+
+async function deleteMyQuizResponse(quizId){
+  state.quizResponses = state.quizResponses.filter(r => !(r.quizId===quizId && r.ticketCode===state.unlockedCode));
+  await saveQuizResponses();
+  render();
+}
+
+/* ---------- TICKET FLOW ---------- */
+
+async function ambilTiket(){
+  await reloadTickets();
+  const code = await nextQueueNumber();
+  state.tickets.push({code, used:false, createdAt: Date.now(), source:"mandiri"});
+  await saveTickets();
+  state.myTicket = code;
+  render();
+}
+
+const TICKET_FORMAT = /^A-\d{3,6}$/;
+
+async function checkTicket(){
+  const input = document.getElementById('ticketInput');
+  const msg = document.getElementById('ticketMsg');
+  const code = input.value.trim().toUpperCase();
+  if(!code){ msg.textContent = "Masukkan nomor antrian terlebih dahulu."; msg.className = "ticket-msg err"; return; }
+  if(!TICKET_FORMAT.test(code)){
+    msg.textContent = "Format nomor antrian tidak valid. Contoh: A-001.";
+    msg.className = "ticket-msg err";
+    return;
+  }
+  await reloadTickets();
+  let found = state.tickets.find(t => t.code === code);
+  // Nomor antrian TIDAK perlu sudah terdaftar/dibuat lebih dulu oleh admin.
+  // Selama formatnya valid dan belum pernah dipakai, kode langsung diterima
+  // dan otomatis dicatat sebagai tiket terpakai.
+  if(found && found.used){
+    msg.textContent = "Nomor antrian ini sudah pernah digunakan.";
+    msg.className = "ticket-msg err";
+    return;
+  }
+  if(found){
+    found.used = true;
+  } else {
+    state.tickets.push({code, used:true, createdAt: Date.now(), source:"mandiri"});
+  }
+  await saveTickets();
+  state.unlockedCode = code;
+  msg.textContent = "Nomor antrian valid, membuka materi…";
+  msg.className = "ticket-msg ok";
+  setTimeout(()=>{ setView('materials'); }, 400);
+}
+
+/* ---------- ADMIN ---------- */
+
+function tryAdminLogin(){
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value;
+  const msg = document.getElementById('adminMsg');
+  if(u === ADMIN_USER && p === ADMIN_PASS){
+    state.adminLoggedIn = true;
+    setView('adminDashboard');
+  } else {
+    msg.textContent = "Username atau password salah.";
+    msg.className = "ticket-msg err";
+  }
+}
+
+function logoutAdmin(){
+  state.adminLoggedIn = false;
+  setView('landing');
+}
+
+async function createTicket(){
+  const code = await nextQueueNumber();
+  state.tickets.push({code, used:false, createdAt: Date.now()});
+  await saveTickets();
+  render();
+}
+
+async function revokeTicket(code){
+  state.tickets = state.tickets.filter(t=>t.code!==code);
+  await saveTickets();
+  render();
+}
+
+async function resetTicketSequence(){
+  const yakin = confirm("Reset penomoran antrian ke A-001?\n\nSemua tiket yang tercatat saat ini (aktif maupun terpakai) akan dihapus, dan nomor antrian berikutnya yang dibuat akan mulai lagi dari A-001.");
+  if(!yakin) return;
+  state.tickets = [];
+  lsSet(LS_SEQ, 0);
+  await saveTickets();
+  render();
+}
+
+/* ---------- QUIZ (ADMIN) ---------- */
+
+function setAdminTab(tab){
+  state.adminTab = tab;
+  render();
+}
+
+async function createQuiz(){
+  const id = "q" + Date.now();
+  state.quizzes.push({id, title:"Quiz Baru", desc:"", questions:[]});
+  await saveQuizzes();
+  state.expandedQuizId = id;
+  render();
+  const el = document.getElementById('quiz-'+id);
+  if(el) el.scrollIntoView({behavior:"smooth"});
+}
+
+function toggleExpandQuiz(id){
+  state.expandedQuizId = state.expandedQuizId === id ? null : id;
+  state.editingQuestionId = null;
+  render();
+}
+
+async function saveQuizInfo(quizId){
+  const quiz = state.quizzes.find(q=>q.id===quizId);
+  if(!quiz) return;
+  const title = document.getElementById('quizTitle-'+quizId).value.trim();
+  const desc = document.getElementById('quizDesc-'+quizId).value.trim();
+  if(!title){ return; }
+  quiz.title = title;
+  quiz.desc = desc;
+  await saveQuizzes();
+  render();
+}
+
+async function deleteQuiz(quizId){
+  state.quizzes = state.quizzes.filter(q=>q.id!==quizId);
+  state.quizResponses = state.quizResponses.filter(r=>r.quizId!==quizId);
+  await saveQuizzes();
+  await saveQuizResponses();
+  if(state.expandedQuizId===quizId) state.expandedQuizId = null;
+  render();
+}
+
+function showQuestionType(quizId){
+  const type = document.getElementById('qType-'+quizId).value;
+  const pgBox = document.getElementById('qPgOptions-'+quizId);
+  const isianBox = document.getElementById('qIsianAnswer-'+quizId);
+  if(pgBox) pgBox.style.display = type==='pg' ? 'block' : 'none';
+  if(isianBox) isianBox.style.display = type==='isian' ? 'block' : 'none';
+}
+
+function startEditQuestion(quizId, questionId){
+  state.editingQuestionId = questionId;
+  render();
+}
+
+function cancelEditQuestion(){
+  state.editingQuestionId = null;
+  render();
+}
+
+async function addOrUpdateQuestion(quizId){
+  const quiz = state.quizzes.find(q=>q.id===quizId);
+  if(!quiz) return;
+  const msgEl = document.getElementById('qMsg-'+quizId);
+  const type = document.getElementById('qType-'+quizId).value;
+  const text = document.getElementById('qText-'+quizId).value.trim();
+  const points = parseInt(document.getElementById('qPoints-'+quizId).value, 10) || 10;
+  if(!text){ if(msgEl){msgEl.textContent="Teks soal wajib diisi."; msgEl.className="ticket-msg err";} return; }
+
+  let questionData = { type, text, points };
+  if(type === 'pg'){
+    const options = [1,2,3,4].map(i => document.getElementById('qOpt-'+quizId+'-'+i).value.trim()).filter(Boolean);
+    const correctRadio = document.querySelector(`input[name="qCorrect-${quizId}"]:checked`);
+    if(options.length < 2){ if(msgEl){msgEl.textContent="Minimal isi 2 opsi jawaban."; msgEl.className="ticket-msg err";} return; }
+    if(!correctRadio){ if(msgEl){msgEl.textContent="Tandai salah satu opsi sebagai jawaban benar."; msgEl.className="ticket-msg err";} return; }
+    questionData.options = options;
+    questionData.correctIndex = parseInt(correctRadio.value, 10);
+  } else {
+    const correctAnswer = document.getElementById('qIsianJawaban-'+quizId).value.trim();
+    if(!correctAnswer){ if(msgEl){msgEl.textContent="Isi jawaban benar untuk soal isian."; msgEl.className="ticket-msg err";} return; }
+    questionData.correctAnswer = correctAnswer;
+  }
+
+  if(state.editingQuestionId){
+    const qq = quiz.questions.find(x=>x.id===state.editingQuestionId);
+    if(qq) Object.assign(qq, questionData);
+    state.editingQuestionId = null;
+  } else {
+    questionData.id = "qq" + Date.now();
+    quiz.questions.push(questionData);
+  }
+  await saveQuizzes();
+  render();
+}
+
+async function deleteQuestion(quizId, questionId){
+  const quiz = state.quizzes.find(q=>q.id===quizId);
+  if(!quiz) return;
+  quiz.questions = quiz.questions.filter(x=>x.id!==questionId);
+  if(state.editingQuestionId===questionId) state.editingQuestionId = null;
+  await saveQuizzes();
+  render();
+}
+
+async function deleteQuizResponseAdmin(responseId){
+  state.quizResponses = state.quizResponses.filter(r=>r.id!==responseId);
+  await saveQuizResponses();
+  render();
+}
+
+function renderAdminQuizTab(){
+  let out = `
+    <button class="btn btn-amber" onclick="createQuiz()">+ Buat Quiz Baru (Kosong)</button>
+    <div style="height:20px"></div>
+  `;
+  if(state.quizzes.length===0){
+    out += `<div class="footer-note">Belum ada quiz. Klik tombol di atas untuk membuat quiz kosong, lalu tambahkan soal.</div>`;
+    return out;
+  }
+  out += state.quizzes.map(quiz => {
+    const expanded = state.expandedQuizId === quiz.id;
+    const responses = state.quizResponses.filter(r=>r.quizId===quiz.id);
+    const editingQ = state.editingQuestionId ? quiz.questions.find(x=>x.id===state.editingQuestionId) : null;
+
+    let block = `
+      <div class="quiz-card" id="quiz-${quiz.id}">
+        <div class="row" style="align-items:center;cursor:pointer;" onclick="toggleExpandQuiz('${quiz.id}')">
+          <div>
+            <h3 style="margin-bottom:2px;">${esc(quiz.title)}</h3>
+            <div class="meta">${quiz.questions.length} soal · ${responses.length} peserta menjawab</div>
+          </div>
+          <div class="chev">${expanded ? '⌄' : '›'}</div>
+        </div>
+    `;
+
+    if(expanded){
+      block += `
+        <div style="height:14px"></div>
+        <div class="admin-grid">
+          <div class="field" style="margin:0;">
+            <label>Judul Quiz</label>
+            <input id="quizTitle-${quiz.id}" type="text" value="${esc(quiz.title)}">
+          </div>
+          <div class="field" style="margin:0;">
+            <label>Deskripsi Singkat</label>
+            <input id="quizDesc-${quiz.id}" type="text" placeholder="Opsional" value="${esc(quiz.desc||'')}">
+          </div>
+        </div>
+        <div style="height:8px"></div>
+        <button class="btn btn-ghost btn-sm" onclick="saveQuizInfo('${quiz.id}')">Simpan Judul &amp; Deskripsi</button>
+
+        <div style="height:22px;border-top:1px solid var(--line);"></div>
+        <h4 style="margin-bottom:10px;">${editingQ ? 'Edit Soal' : 'Tambah Soal'}</h4>
+        <div class="field">
+          <label>Tipe Soal</label>
+          <select id="qType-${quiz.id}" onchange="showQuestionType('${quiz.id}')">
+            <option value="pg" ${editingQ && editingQ.type==='pg' ? 'selected' : ''}>Pilihan Ganda</option>
+            <option value="isian" ${editingQ && editingQ.type==='isian' ? 'selected' : ''}>Isian Singkat</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Pertanyaan</label>
+          <input id="qText-${quiz.id}" type="text" placeholder="Tulis pertanyaan..." value="${editingQ ? esc(editingQ.text) : ''}">
+        </div>
+        <div class="field">
+          <label>Poin (skor jika benar)</label>
+          <input id="qPoints-${quiz.id}" type="number" min="1" value="${editingQ ? editingQ.points : 10}">
+        </div>
+        <div id="qPgOptions-${quiz.id}" style="display:${(!editingQ || editingQ.type==='pg') ? 'block' : 'none'};">
+          <label style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;">Opsi Jawaban (kosongkan yang tidak dipakai, min. 2) &amp; tandai yang benar</label>
+          ${[1,2,3,4].map(i => {
+            const idx = i-1;
+            const optVal = editingQ && editingQ.type==='pg' && editingQ.options[idx] ? editingQ.options[idx] : '';
+            const isCorrect = editingQ && editingQ.type==='pg' && editingQ.correctIndex===idx;
+            return `
+            <div class="quiz-option">
+              <input type="radio" name="qCorrect-${quiz.id}" value="${idx}" ${isCorrect?'checked':''}>
+              <input type="text" id="qOpt-${quiz.id}-${i}" placeholder="Opsi ${i}" value="${esc(optVal)}" style="flex:1;">
+            </div>
+          `;}).join("")}
+        </div>
+        <div id="qIsianAnswer-${quiz.id}" class="field" style="display:${(editingQ && editingQ.type==='isian') ? 'block' : 'none'};">
+          <label>Jawaban Benar (dicocokkan persis, tidak peka huruf besar/kecil)</label>
+          <input id="qIsianJawaban-${quiz.id}" type="text" value="${editingQ && editingQ.type==='isian' ? esc(editingQ.correctAnswer) : ''}">
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-primary btn-sm" onclick="addOrUpdateQuestion('${quiz.id}')">${editingQ ? 'Simpan Soal' : '+ Tambah Soal'}</button>
+          ${editingQ ? `<button class="btn btn-ghost btn-sm" onclick="cancelEditQuestion()">Batal</button>` : ``}
+        </div>
+        <div id="qMsg-${quiz.id}" class="ticket-msg"></div>
+
+        <div style="height:20px"></div>
+        ${quiz.questions.length===0 ? '<div class="footer-note" style="margin-top:0;">Belum ada soal.</div>' : quiz.questions.map((qq,i) => `
+          <div class="quiz-question">
+            <div class="qtext">${i+1}. ${esc(qq.text)} <span class="qtype-pill">${qq.type==='pg'?'Pilihan Ganda':'Isian'}</span> <span style="font-size:11px;color:var(--muted);">(${qq.points} poin)</span></div>
+            ${qq.type==='pg' ? `<div style="font-size:13px;color:var(--muted);">Jawaban benar: <strong>${esc(qq.options[qq.correctIndex]||'-')}</strong></div>` : `<div style="font-size:13px;color:var(--muted);">Jawaban benar: <strong>${esc(qq.correctAnswer)}</strong></div>`}
+            <div class="row-actions" style="margin-top:8px;">
+              <button class="btn btn-ghost btn-sm" onclick="startEditQuestion('${quiz.id}','${qq.id}')">Edit</button>
+              <button class="small-btn" onclick="deleteQuestion('${quiz.id}','${qq.id}')">Hapus</button>
+            </div>
+          </div>
+        `).join("")}
+
+        <div style="height:22px;border-top:1px solid var(--line);"></div>
+        <h4>Hasil Peserta (${responses.length})</h4>
+        ${responses.length===0 ? '<div class="footer-note" style="margin-top:0;">Belum ada peserta yang mengerjakan.</div>' : responses.slice().reverse().map(r => `
+          <div class="quiz-resp-row">
+            <span style="font-family:'Fraunces',serif;">${esc(r.ticketCode)}</span>
+            <span>Skor: <strong>${r.score}/${r.maxScore}</strong></span>
+            <span style="color:var(--muted);">${new Date(r.submittedAt).toLocaleString('id-ID')}</span>
+            <button class="small-btn" onclick="deleteQuizResponseAdmin('${r.id}')">Hapus</button>
+          </div>
+        `).join("")}
+
+        <div style="height:14px"></div>
+        <button class="btn btn-danger btn-sm" onclick="deleteQuiz('${quiz.id}')">Hapus Quiz Ini</button>
+      `;
+    }
+
+    block += `</div>`;
+    return block;
+  }).join("");
+  return out;
+}
+
+/* ---------- QUIZ (ADMIN) END ---------- */
+
+function readFileAsDataURL(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+async function addOrUpdateMaterial(){
+  const title = document.getElementById('newTitle').value.trim();
+  const kategori = document.getElementById('newKategori').value.trim();
+  const desc = document.getElementById('newDesc').value.trim();
+  const body = document.getElementById('newBody').value.trim();
+  const msg = document.getElementById('materialMsg');
+  if(!title || !body){
+    msg.textContent = "Judul dan isi materi wajib diisi.";
+    msg.className = "ticket-msg err";
+    return;
+  }
+
+  // Tangani file upload (opsional)
+  const fileInput = document.getElementById('newFile');
+  const removeFileBox = document.getElementById('removeFile');
+  let fileObj = undefined; // undefined = tidak diubah, null = dihapus, object = file baru
+  if(fileInput && fileInput.files && fileInput.files[0]){
+    const f = fileInput.files[0];
+    if(f.size > 1024 * 1024 * 1024){
+      msg.textContent = "Ukuran file maksimal 1GB.";
+      msg.className = "ticket-msg err";
+      return;
+    }
+    try{
+      const dataUrl = await readFileAsDataURL(f);
+      fileObj = { name: f.name, type: f.type || "application/octet-stream", dataUrl };
+    }catch(e){
+      msg.textContent = "Gagal membaca file. Coba file lain.";
+      msg.className = "ticket-msg err";
+      return;
+    }
+  } else if(removeFileBox && removeFileBox.checked){
+    fileObj = null;
+  }
+
+  if(state.editingMaterialId){
+    const m = state.materials.find(x=>x.id===state.editingMaterialId);
+    if(m){
+      m.title = title;
+      m.kategori = kategori || "Umum";
+      m.desc = desc || "-";
+      m.body = body;
+      if(fileObj !== undefined){ m.file = fileObj; }
+    }
+    state.editingMaterialId = null;
+  } else {
+    const id = "m" + Date.now();
+    const newMaterial = {id, title, desc: desc || "-", kategori: kategori || "Umum", body};
+    if(fileObj) newMaterial.file = fileObj;
+    state.materials.push(newMaterial);
+  }
+  try{
+    await saveMaterials();
+  }catch(e){
+    msg.textContent = "Gagal menyimpan. File mungkin terlalu besar untuk penyimpanan.";
+    msg.className = "ticket-msg err";
+    return;
+  }
+  render();
+}
+
+function downloadMaterialFile(id){
+  const m = state.materials.find(x=>x.id===id);
+  if(!m || !m.file) return;
+  const a = document.createElement('a');
+  a.href = m.file.dataUrl;
+  a.download = m.file.name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+function startEditMaterial(id){
+  state.editingMaterialId = id;
+  render();
+  const el = document.getElementById('materialFormSection');
+  if(el) el.scrollIntoView({behavior:"smooth"});
+}
+
+function cancelEditMaterial(){
+  state.editingMaterialId = null;
+  render();
+}
+
+async function deleteMaterial(id){
+  if(state.editingMaterialId === id) state.editingMaterialId = null;
+  state.materials = state.materials.filter(m=>m.id!==id);
+  await saveMaterials();
+  render();
+}
+
+/* ---------- PDF EXPORT (jsPDF) ---------- */
+
+function downloadTicketPDF(code){
+  const { jsPDF } = window.jspdf;
+  // orientation:"l" WAJIB di sini. Tanpa ini, jsPDF diam-diam menukar
+  // lebar/tinggi (karena defaultnya potret) sehingga halaman jadi 70x140
+  // padahal semua koordinat di bawah dibuat untuk kanvas 140x70 —
+  // itulah sebabnya tulisan sebelumnya selalu terpotong di tepi halaman.
+  const doc = new jsPDF({unit:"mm", format:[140,70], orientation:"l"});
+  doc.setFillColor(23,66,45);
+  doc.rect(0,0,140,70,'F');
+  doc.setDrawColor(255,255,255);
+  doc.setLineDashPattern([2,2],0);
+  doc.line(100,0,100,70);
+  doc.setTextColor(255,255,255);
+
+  // Area utama tiket ada di x=0..100 (sebelum garis putus-putus ke stub).
+  // Semua teks dibatasi lebarnya (maxWidth) dan di-wrap otomatis supaya
+  // tidak pernah terpotong, seberapa pun panjang kode tiketnya.
+  const marginX = 10;
+  const maxWidth = 84;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(11);
+  const titleLines = doc.splitTextToSize("TIKET EDUKASI KESEHATAN LINGKUNGAN", maxWidth);
+  doc.text(titleLines, marginX, 13);
+
+  let y = 13 + titleLines.length * 5 + 10;
+
+  doc.setFont("helvetica", "normal");
+  let codeFontSize = 20;
+  doc.setFontSize(codeFontSize);
+  while(doc.getTextWidth(code) > maxWidth && codeFontSize > 10){
+    codeFontSize -= 1;
+    doc.setFontSize(codeFontSize);
+  }
+  doc.text(code, marginX, y);
+
+  y += 10;
+  doc.setFontSize(9);
+  const noteLines = doc.splitTextToSize("Tunjukkan / masukkan kode ini pada halaman SehatLing.id untuk membuka materi.", maxWidth);
+  doc.text(noteLines, marginX, y);
+
+  doc.setFontSize(8);
+  doc.text("SEHATLING.ID", 110, 40, {angle:90});
+  doc.save(code + "_tiket.pdf");
+}
+
+function downloadMaterialPDF(id){
+  const m = state.materials.find(x=>x.id===id);
+  if(!m) return;
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"mm", format:"a4"});
+  const marginX = 18;
+  let y = 22;
+  doc.setTextColor(23,66,45);
+  doc.setFontSize(18);
+  doc.text(m.title, marginX, y);
+  y += 8;
+  doc.setTextColor(107,122,110);
+  doc.setFontSize(10);
+  doc.text("Kategori: " + (m.kategori||"Umum"), marginX, y);
+  y += 10;
+  doc.setDrawColor(201,192,172);
+  doc.line(marginX, y, 210-marginX, y);
+  y += 8;
+  doc.setTextColor(28,42,34);
+  doc.setFontSize(11);
+  const lines = doc.splitTextToSize(m.desc + "\n\n" + m.body, 210 - marginX*2);
+  doc.text(lines, marginX, y);
+  doc.save(m.title.replace(/[^a-z0-9]+/gi,'_') + ".pdf");
+}
+
+/* ---------- PPTX EXPORT (hand-built OOXML, no external lib) ---------- */
+
+function crc32(bytes){
+  let crc = ~0;
+  for(let i=0;i<bytes.length;i++){
+    crc ^= bytes[i];
+    for(let j=0;j<8;j++){
+      crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
+    }
+  }
+  return (~crc) >>> 0;
+}
+function u16(n){ return new Uint8Array([n&0xFF,(n>>8)&0xFF]); }
+function u32(n){ return new Uint8Array([n&0xFF,(n>>8)&0xFF,(n>>16)&0xFF,(n>>>24)&0xFF]); }
+function concatU8(arrs){
+  let len=0; for(const a of arrs) len+=a.length;
+  const out = new Uint8Array(len);
+  let o=0; for(const a of arrs){ out.set(a,o); o+=a.length; }
+  return out;
+}
+function buildZip(files){
+  const enc = new TextEncoder();
+  let parts = [], centralParts = [], offset = 0;
+  for(const f of files){
+    const nameBytes = enc.encode(f.name);
+    const data = f.data;
+    const crc = crc32(data);
+    const localHeader = concatU8([u32(0x04034b50),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(nameBytes.length),u16(0)]);
+    parts.push(localHeader, nameBytes, data);
+    const localSize = localHeader.length + nameBytes.length + data.length;
+    const centralHeader = concatU8([u32(0x02014b50),u16(20),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(nameBytes.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset)]);
+    centralParts.push(centralHeader, nameBytes);
+    offset += localSize;
+  }
+  const centralStart = offset;
+  let centralSize = 0; for(const p of centralParts) centralSize += p.length;
+  const eocd = concatU8([u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(centralSize),u32(centralStart),u16(0)]);
+  return new Blob([...parts, ...centralParts, eocd], {type:"application/vnd.openxmlformats-officedocument.presentationml.presentation"});
+}
+function xesc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function pptxSlideXml(title, paragraphs){
+  const paras = paragraphs.map(p => `<a:p><a:r><a:rPr lang="id-ID" sz="1800" dirty="0"/><a:t>${xesc(p)}</a:t></a:r></a:p>`).join("");
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:bg><p:bgPr><a:solidFill><a:srgbClr val="F5F1E6"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>
+<p:spTree>
+<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
+<p:grpSpPr/>
+<p:sp>
+<p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr/></p:nvSpPr>
+<p:spPr><a:xfrm><a:off x="457200" y="365125"/><a:ext cx="8229600" cy="838200"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
+<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="id-ID" sz="2800" b="1" dirty="0"><a:solidFill><a:srgbClr val="17422D"/></a:solidFill><a:latin typeface="Georgia"/></a:rPr><a:t>${xesc(title)}</a:t></a:r></a:p></p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr><p:cNvPr id="3" name="Body"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr/></p:nvSpPr>
+<p:spPr><a:xfrm><a:off x="457200" y="1371600"/><a:ext cx="8229600" cy="5143500"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
+<p:txBody><a:bodyPr wrap="square"><a:normAutofit/></a:bodyPr><a:lstStyle/>${paras}</p:txBody>
+</p:sp>
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>
+</p:sld>`;
+}
+function buildPptxFile(title, paragraphs){
+  const CONTENT_TYPES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
+<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+<Override PartName="/ppt/slides/slide1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+</Types>`;
+  const RELS_ROOT = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
+</Relationships>`;
+  const PRESENTATION = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rIdM1"/></p:sldMasterIdLst>
+<p:sldIdLst><p:sldId id="256" r:id="rIdS1"/></p:sldIdLst>
+<p:sldSz cx="9144000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/>
+</p:presentation>`;
+  const PRES_RELS = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rIdM1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>
+<Relationship Id="rIdS1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/>
+</Relationships>`;
+  const THEME = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="SehatLing.id">
+<a:themeElements>
+<a:clrScheme name="SehatLing.id">
+<a:dk1><a:sysClr val="windowText" lastClr="000000"/></a:dk1>
+<a:lt1><a:sysClr val="window" lastClr="FFFFFF"/></a:lt1>
+<a:dk2><a:srgbClr val="17422D"/></a:dk2>
+<a:lt2><a:srgbClr val="F5F1E6"/></a:lt2>
+<a:accent1><a:srgbClr val="2F6E70"/></a:accent1>
+<a:accent2><a:srgbClr val="D98E3B"/></a:accent2>
+<a:accent3><a:srgbClr val="17422D"/></a:accent3>
+<a:accent4><a:srgbClr val="6B7A6E"/></a:accent4>
+<a:accent5><a:srgbClr val="B23A2E"/></a:accent5>
+<a:accent6><a:srgbClr val="C9C0AC"/></a:accent6>
+<a:hlink><a:srgbClr val="2F6E70"/></a:hlink>
+<a:folHlink><a:srgbClr val="6B7A6E"/></a:folHlink>
+</a:clrScheme>
+<a:fontScheme name="SehatLing.id">
+<a:majorFont><a:latin typeface="Georgia"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>
+<a:minorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont>
+</a:fontScheme>
+<a:fmtScheme name="SehatLing.id">
+<a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst>
+<a:lnStyleLst><a:ln w="6350"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="12700"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst>
+<a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst>
+<a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst>
+</a:fmtScheme>
+</a:themeElements>
+</a:theme>`;
+  const SLIDE_MASTER = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="F5F1E6"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>
+<p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree>
+</p:cSld>
+<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>
+</p:sldMaster>`;
+  const MASTER_RELS = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>
+</Relationships>`;
+  const SLIDE_LAYOUT = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1">
+<p:cSld name="Blank"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld>
+<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>
+</p:sldLayout>`;
+  const LAYOUT_RELS = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>
+</Relationships>`;
+  const SLIDE_RELS = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+</Relationships>`;
+  const slide1 = pptxSlideXml(title, paragraphs);
+
+  const enc = new TextEncoder();
+  const files = [
+    {name:"[Content_Types].xml", data: enc.encode(CONTENT_TYPES)},
+    {name:"_rels/.rels", data: enc.encode(RELS_ROOT)},
+    {name:"ppt/presentation.xml", data: enc.encode(PRESENTATION)},
+    {name:"ppt/_rels/presentation.xml.rels", data: enc.encode(PRES_RELS)},
+    {name:"ppt/theme/theme1.xml", data: enc.encode(THEME)},
+    {name:"ppt/slideMasters/slideMaster1.xml", data: enc.encode(SLIDE_MASTER)},
+    {name:"ppt/slideMasters/_rels/slideMaster1.xml.rels", data: enc.encode(MASTER_RELS)},
+    {name:"ppt/slideLayouts/slideLayout1.xml", data: enc.encode(SLIDE_LAYOUT)},
+    {name:"ppt/slideLayouts/_rels/slideLayout1.xml.rels", data: enc.encode(LAYOUT_RELS)},
+    {name:"ppt/slides/slide1.xml", data: enc.encode(slide1)},
+    {name:"ppt/slides/_rels/slide1.xml.rels", data: enc.encode(SLIDE_RELS)},
+  ];
+  return buildZip(files);
+}
+
+function splitToParagraphs(text){
+  const sentences = text.split(/(?<=\.)\s+/).filter(Boolean);
+  const paras = [];
+  let cur = "";
+  for(const s of sentences){
+    if((cur + " " + s).length > 160 && cur){ paras.push(cur.trim()); cur = s; }
+    else { cur = (cur ? cur + " " : "") + s; }
+  }
+  if(cur) paras.push(cur.trim());
+  return paras.length ? paras : [text];
+}
+
+function downloadMaterialPPTX(id){
+  const m = state.materials.find(x=>x.id===id);
+  if(!m) return;
+  const paragraphs = [m.desc, ...splitToParagraphs(m.body)];
+  const blob = buildPptxFile(m.title, paragraphs);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = m.title.replace(/[^a-z0-9]+/gi,'_') + ".pptx";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+
+loadData();
+</script>
+</body>
+</html>
